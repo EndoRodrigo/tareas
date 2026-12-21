@@ -1,6 +1,7 @@
 import dataclasses
+from cmath import isfinite
 from dataclasses import field
-from datetime import datetime, timezone, date
+from datetime import UTC, date, datetime
 
 from domain.enums.priority import Priority
 from domain.enums.task_status import TaskStatus
@@ -17,7 +18,7 @@ class Task:
     status: TaskStatus = TaskStatus.PENDING
 
     created_at: datetime = field(
-        default_factory=lambda: datetime.now(timezone.utc)
+        default_factory=lambda: datetime.now(UTC)
     )
 
     due_date: date | None = None
@@ -203,3 +204,25 @@ class Task:
         """Elimina una etiqueta de la tarea."""
 
         self.tags.discard(tag.strip())
+
+    def add_tags(self, tags: list[str]) -> None:
+        if not isinstance(tags, list) or not tags:
+            raise InvalidTaskData("Debe proporcionar etiquetas.")
+
+        normalized_tags = set()
+
+        for tag in tags:
+            if not isinstance(tag, str) or not tag.strip():
+                raise InvalidTaskData("Etiqueta inválida.")
+
+            normalized_tags.add(tag.strip())
+
+        self.tags.update(normalized_tags)
+
+    def change_priority(self, priority: Priority) -> None:
+        if not isinstance(priority, Priority):
+            raise InvalidTaskData(
+                "La prioridad proporcionada no es válida."
+            )
+
+        self.priority = priority

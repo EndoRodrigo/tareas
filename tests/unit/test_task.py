@@ -74,3 +74,24 @@ def test_tags_are_independent_between_tasks() -> None:
 
     assert "Python" in first.tags
     assert "Python" not in second.tags
+
+def test_add_multiple_tags() -> None:
+    task = Task(title="Primera tarea")
+    task.add_tags(["Python", "Java", "SQL"])
+    assert task.tags == {"Python", "Java", "SQL"}
+
+def test_update_priority() -> None:
+    task = Task(title="Primera tarea")
+    task.change_priority(Priority.HIGH)
+    assert task.priority == Priority.HIGH
+
+def test_update_priorit_invalid() -> None:
+    task = Task(title="Primera tarea")
+    task.priority = Priority.OK
+    assert "Alta" in task.priority
+
+def test_update_priority_invalid() -> None:
+    task = Task(title="Primera tarea")
+
+    with pytest.raises(InvalidTaskData):
+        task.change_priority("Urgente")
