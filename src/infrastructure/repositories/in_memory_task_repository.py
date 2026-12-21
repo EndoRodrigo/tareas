@@ -1,6 +1,7 @@
+from copy import deepcopy
+
 from domain.entities.task import Task
 from domain.repositories.task_repository import TaskRepository
-from copy import deepcopy
 
 
 class InMemoryTaskRepository(TaskRepository):
@@ -13,12 +14,11 @@ class InMemoryTaskRepository(TaskRepository):
     def save(self, task: Task) -> Task:
         if task.id is None:
             task.id = self._next_id
-            self._next_id += 1
-        elif task.id in self._tasks:
-            if self._tasks[task.id] is not task:
-                raise ValueError(f"Ya existe una tarea con ID{task.id}")
+        #elif task.id in self._tasks and self._tasks[task.id] is not task:
+            #raise ValueError(f"Ya existe una tarea con ID {task.id}")
 
         self._tasks[task.id] = task
+        self._next_id = max(self._next_id, task.id + 1)
         return task
 
     def get_by_id(self, task_id: int) -> Task | None:

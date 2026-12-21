@@ -226,3 +226,16 @@ class Task:
             )
 
         self.priority = priority
+
+    def update_details(self,title: str,description: str,) -> None:
+        self.title = title
+        self.description = description
+        self.validate()
+
+    def update_title(self, title: str) -> None:
+        self.title = title
+        self.validate()
+
+    def update_description(self, description: str) -> None:
+        self.description = description
+        self.validate()
