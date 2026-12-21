@@ -1,5 +1,6 @@
 from domain.entities.task import Task
 from domain.repositories.task_repository import TaskRepository
+from copy import deepcopy
 
 
 class InMemoryTaskRepository(TaskRepository):
@@ -13,15 +14,28 @@ class InMemoryTaskRepository(TaskRepository):
         if task.id is None:
             task.id = self._next_id
             self._next_id += 1
+        elif task.id in self._tasks:
+            if self._tasks[task.id] is not task:
+                raise ValueError(f"Ya existe una tarea con ID{task.id}")
 
         self._tasks[task.id] = task
         return task
 
     def get_by_id(self, task_id: int) -> Task | None:
-        return self._tasks.get(task_id)
+        self._validate_task_id(task_id)
+        task = self._tasks.get(task_id)
+        return deepcopy(task) if task is not None else None
 
     def get_all(self) -> list[Task]:
-        return list(self._tasks.values())
+        return deepcopy(list(self._tasks.values()))
 
     def delete(self, task_id: int) -> bool:
+        self._validate_task_id(task_id)
         return self._tasks.pop(task_id, None) is not None
+
+    def _validate_task_id(self, task_id: int) -> None:
+        if isinstance(task_id, bool) or not isinstance(task_id, int):
+            raise ValueError("El ID debe ser un número entero.")
+
+        if task_id <= 0:
+            raise ValueError("El ID debe ser positivo.")
