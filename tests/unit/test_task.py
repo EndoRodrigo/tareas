@@ -80,18 +80,34 @@ def test_add_multiple_tags() -> None:
     task.add_tags(["Python", "Java", "SQL"])
     assert task.tags == {"Python", "Java", "SQL"}
 
+
+def test_add_tags_without_duplicates() -> None:
+    task = Task(title="Primera tarea")
+    task.add_tags(["Python", "Java"])
+    task.add_tags(["Python", "SQL"])
+    assert task.tags == {"Python", "Java", "SQL"}
+
+
+def test_add_tags_normalizes_whitespace() -> None:
+    task = Task(title="Primera tarea")
+    task.add_tags([" Python ", " Java "])
+    assert task.tags == {"Python", "Java"}
+
+
+def test_add_tags_rejects_invalid_input() -> None:
+    task = Task(title="Primera tarea")
+    with pytest.raises(InvalidTaskData):
+        task.add_tags(["Python", "", "Java"])
+    assert task.tags == set()
+
+
 def test_update_priority() -> None:
     task = Task(title="Primera tarea")
     task.change_priority(Priority.HIGH)
     assert task.priority == Priority.HIGH
 
-def test_update_priorit_invalid() -> None:
-    task = Task(title="Primera tarea")
-    task.priority = Priority.OK
-    assert "Alta" in task.priority
 
 def test_update_priority_invalid() -> None:
     task = Task(title="Primera tarea")
-
     with pytest.raises(InvalidTaskData):
         task.change_priority("Urgente")
