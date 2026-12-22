@@ -73,13 +73,25 @@ class SQLiteTaskDataSource:
             "SELECT * FROM tasks WHERE id = ?",
             (task_id,)
         )
-
         row = cursor.fetchone()
-
         if row is None:
             return None
-
         return self._row_to_task(row)
+
+    def get_all(self) -> list[Task]:
+        cursor = self._connection.execute(
+            "SELECT * FROM tasks"
+        )
+        rows = cursor.fetchall()
+        return [self._row_to_task(row) for row in rows]
+
+    def delete(self, task_id: int) -> bool:
+        cursor = self._connection.execute(
+            "DELETE FROM tasks WHERE id = ?",
+            (task_id,)
+        )
+        self._connection.commit()
+        return cursor.rowcount > 0
 
     def _row_to_task(self, row: sqlite3.Row) -> Task:
         return Task(

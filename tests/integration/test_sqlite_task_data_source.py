@@ -8,7 +8,6 @@ from infrastructure.persistence.sqlite_task_data_source import SQLiteTaskDataSou
 def test_sqlite_task_data_source():
     connection = sqlite3.connect(":memory:")
     datasource = SQLiteTaskDataSource(connection)
-    datasource = SQLiteTaskDataSource(connection)
 
     task = Task(
         title="Aprender SQLite",
@@ -28,5 +27,27 @@ def test_sqlite_task_data_source():
     assert task.metadata == get_task.metadata
 
     connection.close()
+
+def test_get_all_returns_tasks():
+    connection = sqlite3.connect(":memory:")
+    data_source = SQLiteTaskDataSource(connection)
+    task1 = Task(title="Aprender Python")
+    task2 = Task(title="Aprender SQLite")
+
+    data_source.insert(task1)
+    data_source.insert(task2)
+
+    tasks = data_source.get_all()
+
+    assert len(tasks) == 2
+    assert all(isinstance(task, Task) for task in tasks)
+
+def test_delete_task():
+    connection = sqlite3.connect(":memory:")
+    datasource = SQLiteTaskDataSource(connection)
+    task = Task(title="Aprender Python")
+    task_id = datasource.insert(task)
+    task_delite = datasource.delete(task_id)
+    assert task_delite != 0
 
 
