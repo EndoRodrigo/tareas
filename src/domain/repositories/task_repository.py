@@ -22,6 +22,6 @@ class TaskRepository(ABC):
         raise NotImplementedError
 
     @abstractmethod
-    def delete(self, task_id: int) -> bool:
+    def delete(self, task: Task) -> bool:
         """Elimina una tarea y devuelve si se realizó la operación."""
         raise NotImplementedError

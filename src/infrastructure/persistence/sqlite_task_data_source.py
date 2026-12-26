@@ -68,6 +68,36 @@ class SQLiteTaskDataSource:
 
         return cursor.lastrowid
 
+    def update(self, task: Task) -> bool:
+        cursor = self._connection.execute(
+            """
+            UPDATE tasks
+            SET title           = ?,
+                description     = ?,
+                priority        = ?,
+                status          = ?,
+                due_date        = ?,
+                estimated_hours = ?,
+                tags            = ?,
+                metadata        = ?
+            WHERE id = ?
+            """,
+            (
+                task.title,
+                task.description,
+                task.priority.name,
+                task.status.name,
+                task.due_date.isoformat() if task.due_date else None,
+                task.estimated_hours,
+                json.dumps(list(task.tags)),
+                json.dumps(task.metadata),
+                task.id,
+            ),
+        )
+
+        self._connection.commit()
+        return cursor.rowcount > 0
+
     def get_by_id(self, task_id: int) -> Task | None:
         cursor = self._connection.execute(
             "SELECT * FROM tasks WHERE id = ?",

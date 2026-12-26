@@ -6,5 +6,5 @@ class DeleteTaskUseCase:
     def __init__(self, repository: TaskRepository) -> None:
         self._repository = repository
 
-    def execute(self, task_id: int) -> bool:
-        return self._repository.delete(task_id)
+    def execute(self, task: Task) -> bool:
+        return self._repository.delete(task)
