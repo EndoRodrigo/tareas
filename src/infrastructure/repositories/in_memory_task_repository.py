@@ -15,12 +15,17 @@ class InMemoryTaskRepository(TaskRepository):
     def save(self, task: Task) -> Task:
         if task.id is None:
             task.id = self._next_id
-        #elif task.id in self._tasks and self._tasks[task.id] is not task:
-            #raise ValueError(f"Ya existe una tarea con ID {task.id}")
+            self._next_id += 1
+        else:
+            validate_task_id(task.id)
 
-        self._tasks[task.id] = task
-        self._next_id = max(self._next_id, task.id + 1)
-        return task
+            if task.id not in self._tasks:
+                raise RuntimeError(
+                    f"No existe una tarea con ID {task.id}."
+                )
+
+        self._tasks[task.id] = deepcopy(task)
+        return deepcopy(task)
 
     def get_by_id(self, task_id: int) -> Task | None:
         validate_task_id(task_id)
