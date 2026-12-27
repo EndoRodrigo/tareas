@@ -2,6 +2,7 @@ from copy import deepcopy
 
 from domain.entities.task import Task
 from domain.repositories.task_repository import TaskRepository
+from domain.validators.task_id_validator import validate_task_id
 
 
 class InMemoryTaskRepository(TaskRepository):
@@ -22,20 +23,14 @@ class InMemoryTaskRepository(TaskRepository):
         return task
 
     def get_by_id(self, task_id: int) -> Task | None:
-        self._validate_task_id(task_id)
+        validate_task_id(task_id)
         task = self._tasks.get(task_id)
         return deepcopy(task) if task is not None else None
 
     def get_all(self) -> list[Task]:
         return deepcopy(list(self._tasks.values()))
 
-    def delete(self, task_id: int) -> bool:
-        self._validate_task_id(task_id)
-        return self._tasks.pop(task_id, None) is not None
+    def delete(self, task: Task) -> bool:
+        validate_task_id(task.id)
+        return self._tasks.pop(task.id, None) is not None
 
-    def _validate_task_id(self, task_id: int) -> None:
-        if isinstance(task_id, bool) or not isinstance(task_id, int):
-            raise ValueError("El ID debe ser un número entero.")
-
-        if task_id <= 0:
-            raise ValueError("El ID debe ser positivo.")

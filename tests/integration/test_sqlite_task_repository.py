@@ -176,7 +176,7 @@ def test_get_by_id_rejects_negative_id():
     try:
         repository = SqliteTaskRepository(connection)
 
-        with pytest.raises(ValueError):
+        with pytest.raises(InvalidTaskData):
             repository.get_by_id(-9)
 
     finally:
@@ -187,7 +187,7 @@ def test_get_by_id_rejects_boolean_id():
     try:
         repository = SqliteTaskRepository(connection)
 
-        with pytest.raises(ValueError):
+        with pytest.raises(InvalidTaskData):
             repository.get_by_id(True)
 
     finally:
@@ -198,7 +198,7 @@ def test_get_by_id_rejects_string_id():
     try:
         repository = SqliteTaskRepository(connection)
 
-        with pytest.raises(ValueError):
+        with pytest.raises(InvalidTaskData):
             repository.get_by_id("TRR")
 
     finally:
@@ -209,7 +209,7 @@ def test_get_by_id_rejects_float_id():
     try:
         repository = SqliteTaskRepository(connection)
 
-        with pytest.raises(ValueError):
+        with pytest.raises(InvalidTaskData):
             repository.get_by_id(1.5)
 
     finally:
@@ -222,7 +222,7 @@ def test_save_rejects_boolean_id():
         task = Task(title="Tarea de pruebas")
         task.id = True
 
-        with pytest.raises(ValueError):
+        with pytest.raises(InvalidTaskData):
             repository.save(task)
 
     finally:
@@ -235,7 +235,7 @@ def test_save_rejects_negative_id():
         task = Task(title="Tarea de pruebas")
         task.id = -1
 
-        with pytest.raises(ValueError):
+        with pytest.raises(InvalidTaskData):
             repository.save(task)
 
     finally:
@@ -248,7 +248,7 @@ def test_delete_rejects_boolean_id():
         task = Task(title="Tarea de pruebas")
         task.id = True
 
-        with pytest.raises(ValueError):
+        with pytest.raises(InvalidTaskData):
             repository.delete(task)
 
     finally:
@@ -275,7 +275,7 @@ def test_delete_rejects_boolean_id_option():
         task = Task(title="Tarea de pruebas")
         task.id = True
 
-        with pytest.raises(ValueError):
+        with pytest.raises(InvalidTaskData):
             repository.delete(task)
 
     finally:
@@ -288,7 +288,7 @@ def test_delete_rejects_negative_id():
         task = Task(title="Tarea de pruebas")
         task.id = -5
 
-        with pytest.raises(ValueError):
+        with pytest.raises(InvalidTaskData):
             repository.delete(task)
 
     finally:

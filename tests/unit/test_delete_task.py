@@ -9,7 +9,7 @@ def test_delete_existing_task() -> None:
 
     use_case = DeleteTaskUseCase(repository)
 
-    result = use_case.execute(task.id)
+    result = use_case.execute(task)
 
     assert result is True
     assert repository.get_by_id(task.id) is None
@@ -18,7 +18,7 @@ def test_delete_existing_task() -> None:
 def test_delete_nonexistent_task() -> None:
     repository = InMemoryTaskRepository()
     use_case = DeleteTaskUseCase(repository)
-
-    result = use_case.execute(999)
+    task = Task(id=999,title="Eliminar tarea")
+    result = use_case.execute(task)
 
     assert result is False

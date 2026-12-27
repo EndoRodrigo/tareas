@@ -27,7 +27,7 @@ def test_delete_task() -> None:
     repository = InMemoryTaskRepository()
     task = repository.save(Task(title="Eliminar tarea"))
 
-    result = repository.delete(task.id)
+    result = repository.delete(task)
 
     assert result is True
     assert repository.get_by_id(task.id) is None
@@ -36,7 +36,7 @@ def test_delete_task() -> None:
 def test_delete_nonexistent_task() -> None:
     repository = InMemoryTaskRepository()
 
-    assert repository.delete(999) is False
+    assert repository.delete(Task(id=99,title="Pruebas de regresion")) is False
 
 
 def test_save_existing_task_updates_it() -> None:
