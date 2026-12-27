@@ -14,9 +14,13 @@ class SqliteTaskRepository(TaskRepository):
         if task.id is None:
             task.id = self._data_source.insert(task)
         else:
+            self._validate_task_id(task.id)
+
             updated = self._data_source.update(task)
+
             if not updated:
                 raise RuntimeError(f"No existe una tarea con ID {task.id}.")
+
         return task
 
     def get_by_id(self, task_id: int) -> Task | None:
@@ -27,9 +31,13 @@ class SqliteTaskRepository(TaskRepository):
         return self._data_source.get_all()
 
     def delete(self, task: Task) -> bool:
+        self._validate_task_id(task.id)
+
         deleted = self._data_source.delete(task.id)
+
         if deleted:
             task.id = None
+
         return deleted
 
     def _validate_task_id(self, task_id: int) -> None:

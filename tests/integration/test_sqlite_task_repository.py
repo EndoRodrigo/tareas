@@ -1,11 +1,13 @@
 import sqlite3
-from datetime import datetime, UTC, date
-
 import pytest
 
+from datetime import datetime, UTC, date
+
+from domain.entities import task
 from domain.entities.task import Task
 from domain.enums.priority import Priority
 from domain.enums.task_status import TaskStatus
+from domain.exceptions.domain_exceptions import InvalidTaskData
 from infrastructure.repositories.sqlite_task_repository import SqliteTaskRepository
 
 
@@ -209,6 +211,118 @@ def test_get_by_id_rejects_float_id():
 
         with pytest.raises(ValueError):
             repository.get_by_id(1.5)
+
+    finally:
+        connection.close()
+
+def test_save_rejects_boolean_id():
+    connection = sqlite3.connect(":memory:")
+    try:
+        repository = SqliteTaskRepository(connection)
+        task = Task(title="Tarea de pruebas")
+        task.id = True
+
+        with pytest.raises(ValueError):
+            repository.save(task)
+
+    finally:
+        connection.close()
+
+def test_save_rejects_negative_id():
+    connection = sqlite3.connect(":memory:")
+    try:
+        repository = SqliteTaskRepository(connection)
+        task = Task(title="Tarea de pruebas")
+        task.id = -1
+
+        with pytest.raises(ValueError):
+            repository.save(task)
+
+    finally:
+        connection.close()
+
+def test_delete_rejects_boolean_id():
+    connection = sqlite3.connect(":memory:")
+    try:
+        repository = SqliteTaskRepository(connection)
+        task = Task(title="Tarea de pruebas")
+        task.id = True
+
+        with pytest.raises(ValueError):
+            repository.delete(task)
+
+    finally:
+        connection.close()
+
+def test_delete_rejects_boolean_idd():
+    connection = sqlite3.connect(":memory:")
+    try:
+        repository = SqliteTaskRepository(connection)
+        #task.id = True
+
+        with pytest.raises(InvalidTaskData):
+            task = Task(id=True, title="Tarea de pruebas")
+            repository.delete(task)
+
+    finally:
+        connection.close()
+
+
+def test_delete_rejects_boolean_id_option():
+    connection = sqlite3.connect(":memory:")
+    try:
+        repository = SqliteTaskRepository(connection)
+        task = Task(title="Tarea de pruebas")
+        task.id = True
+
+        with pytest.raises(ValueError):
+            repository.delete(task)
+
+    finally:
+        connection.close()
+
+def test_delete_rejects_negative_id():
+    connection = sqlite3.connect(":memory:")
+    try:
+        repository = SqliteTaskRepository(connection)
+        task = Task(title="Tarea de pruebas")
+        task.id = -5
+
+        with pytest.raises(ValueError):
+            repository.delete(task)
+
+    finally:
+        connection.close()
+
+
+def test_delete_returns_false_when_task_does_not_exist():
+    connection = sqlite3.connect(":memory:")
+    try:
+        repository = SqliteTaskRepository(connection)
+        task = Task(id=99 ,title="Tarea de pruebas")
+
+        data = repository.delete(task)
+        assert data is False
+        assert task.id == 99
+
+    finally:
+        connection.close()
+
+def test_delete_successfully_resets_task_id():
+    connection = sqlite3.connect(":memory:")
+    try:
+        repository = SqliteTaskRepository(connection)
+        task = Task(title="Tarea de pruebas")
+
+        saved = repository.save(task)
+
+        assert saved.id is not None
+
+        data = repository.delete(saved)
+
+        assert data is True
+        assert saved.id is None
+        assert repository.get_all() == []
 
     finally:
         connection.close()
