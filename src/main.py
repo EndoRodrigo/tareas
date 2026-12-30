@@ -1,14 +1,4 @@
-
-def main() -> None:
-    """
-    Punto de entrada de la aplicación.
-    """
-    print("=" * 40)
-    print("       GESTOR DE TAREAS")
-    print("=" * 40)
-
-    print("Aplicación iniciada correctamente.")
-
+from presentation.console_menu import ConsoleMenu
 
 if __name__ == "__main__":
-    main()
+    ConsoleMenu().run()
