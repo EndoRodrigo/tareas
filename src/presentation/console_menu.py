@@ -1,6 +1,12 @@
 from application.use_cases import update_task
 from application.use_cases.create_task import CreateTaskUseCase
+from application.use_cases.delite_task import DeleteTaskUseCase
+from application.use_cases.filter_tasks import FilterTasksUseCase
+from application.use_cases.filter_tasks_by_priority import FilterTasksByPriorityUseCase
+from application.use_cases.filter_tasks_by_status import FilterTasksByStatusUseCase
+from application.use_cases.get_task_by_id import GetTaskByIdUseCase
 from application.use_cases.list_tasks import ListTasksUseCase
+from application.use_cases.search_tasks import SearchTasksUseCase
 from application.use_cases.update_task import UpdateTaskUseCase
 
 
@@ -9,10 +15,25 @@ class ConsoleMenu:
     def __init__(
         self,
         create_task: CreateTaskUseCase,
-        list_tasks: ListTasksUseCase
+        list_tasks: ListTasksUseCase,
+        get_task_by_id: GetTaskByIdUseCase,
+        update_task: UpdateTaskUseCase,
+        delete_task: DeleteTaskUseCase,
+        search_tasks: SearchTasksUseCase,
+        filter_by_priority: FilterTasksByPriorityUseCase,
+        filter_by_status: FilterTasksByStatusUseCase,
+        filter_tasks: FilterTasksUseCase,
     ) -> None:
         self._create_task = create_task
         self._list_tasks = list_tasks
+        self._get_task_by_id = get_task_by_id
+        self._update_task = update_task
+        self._delete_task = delete_task
+        self._search_task = search_tasks
+        self._filter_by_priority = filter_by_priority
+        self._filter_by_status = filter_by_status
+        self._filter_tasks = filter_tasks
+
 
     def run(self) -> None:
         running = True
