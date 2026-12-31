@@ -1,15 +1,33 @@
+import sqlite3
 
 from application.use_cases.create_task import CreateTaskUseCase
+from application.use_cases.list_tasks import ListTasksUseCase
 from infrastructure.repositories.in_memory_task_repository import InMemoryTaskRepository
+from infrastructure.repositories.sqlite_task_repository import SqliteTaskRepository
 from presentation.actions.create_task_action import CreateTaskAction
+from presentation.actions.list_tasks_action import ListTasksAction
 from presentation.console_menu import ConsoleMenu
 
 
 def main() -> None:
-    repository = InMemoryTaskRepository()
+
+    # Se crea un conecion a la base de datos
+    connection = sqlite3.connect("gestor_tareas.db")
+
+    # Creacion de la instancias DB
+    # repository = InMemoryTaskRepository()
+    repository = SqliteTaskRepository(connection)
+
+    # Creacion de las instancias del caso de uso
     create_task_use_case = CreateTaskUseCase(repository)
+    list_tasks_use_case = ListTasksUseCase(repository)
+
+    # Creacion de las instancias del caso de uso
     create_task_action = CreateTaskAction(create_task_use_case)
-    menu = ConsoleMenu(create_task_action)
+    list_tasks_action = ListTasksAction(list_tasks_use_case)
+
+    # Ejecucion de la aplicacion
+    menu = ConsoleMenu(create_task_action,list_tasks_action)
     menu.run()
 
 

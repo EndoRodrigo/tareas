@@ -1,5 +1,6 @@
 
 from presentation.actions.create_task_action import CreateTaskAction
+from presentation.actions.list_tasks_action import ListTasksAction
 
 
 class ConsoleMenu:
@@ -7,8 +8,10 @@ class ConsoleMenu:
     def __init__(
         self,
         create_task_action: CreateTaskAction,
+        get_tasks_action: ListTasksAction,
     ) -> None:
         self._create_task_action = create_task_action
+        self._get_tasks_action = get_tasks_action
 
     def run(self) -> None:
         running = True
@@ -37,7 +40,7 @@ class ConsoleMenu:
             case "1":
                 self._create_task_action.execute()
             case "2":
-                print("Listar tareas")
+                self._get_tasks_action.execute()
             case "3":
                 print("Consultar tarea")
             case "4":
