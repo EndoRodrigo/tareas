@@ -1,8 +1,8 @@
-from application.use_cases.get_task_by_id import GetTaskByIdUseCase
 from presentation.actions.create_task_action import CreateTaskAction
 from presentation.actions.delete_task_action import DeleteTaskAction
 from presentation.actions.get_task_action import GetTaskAction
 from presentation.actions.list_tasks_action import ListTasksAction
+from presentation.actions.search_tasks_action import SearchTasksAction
 from presentation.actions.update_task_action import UpdateTaskAction
 
 
@@ -15,12 +15,14 @@ class ConsoleMenu:
         get_task_id_action: GetTaskAction,
         update_task_action: UpdateTaskAction,
         delete_task_action: DeleteTaskAction,
+        search_tasks_action: SearchTasksAction,
     ) -> None:
         self._create_task_action = create_task_action
         self._get_tasks_action = get_tasks_action
         self._get_task_id_action = get_task_id_action
         self._update_task_action = update_task_action
         self._delete_task_action = delete_task_action
+        self._search_tasks_action = search_tasks_action
 
     def run(self) -> None:
         running = True
@@ -57,7 +59,7 @@ class ConsoleMenu:
             case "5":
                 self._delete_task_action.execute()
             case "6":
-                print("Buscar tareas")
+                self._search_tasks_action.execute()
             case "7":
                 print("Filtrar tareas")
             case "8":
