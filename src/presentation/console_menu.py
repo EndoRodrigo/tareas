@@ -1,5 +1,6 @@
 from presentation.actions.create_task_action import CreateTaskAction
 from presentation.actions.delete_task_action import DeleteTaskAction
+from presentation.actions.filter_tasks_action import FilterTasksAction
 from presentation.actions.get_task_action import GetTaskAction
 from presentation.actions.list_tasks_action import ListTasksAction
 from presentation.actions.search_tasks_action import SearchTasksAction
@@ -16,6 +17,7 @@ class ConsoleMenu:
         update_task_action: UpdateTaskAction,
         delete_task_action: DeleteTaskAction,
         search_tasks_action: SearchTasksAction,
+        filter_tasks_action: FilterTasksAction,
     ) -> None:
         self._create_task_action = create_task_action
         self._get_tasks_action = get_tasks_action
@@ -23,6 +25,7 @@ class ConsoleMenu:
         self._update_task_action = update_task_action
         self._delete_task_action = delete_task_action
         self._search_tasks_action = search_tasks_action
+        self._filter_tasks_action = filter_tasks_action
 
     def run(self) -> None:
         running = True
@@ -61,7 +64,7 @@ class ConsoleMenu:
             case "6":
                 self._search_tasks_action.execute()
             case "7":
-                print("Filtrar tareas")
+               self._filter_tasks_action.execute()
             case "8":
                 print("¡Gracias por utilizar el Gestor de Tareas!")
                 return False
