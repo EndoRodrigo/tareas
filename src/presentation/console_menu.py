@@ -1,6 +1,8 @@
 from application.use_cases.get_task_by_id import GetTaskByIdUseCase
 from presentation.actions.create_task_action import CreateTaskAction
+from presentation.actions.get_task_action import GetTaskAction
 from presentation.actions.list_tasks_action import ListTasksAction
+from presentation.actions.update_task_action import UpdateTaskAction
 
 
 class ConsoleMenu:
@@ -9,11 +11,13 @@ class ConsoleMenu:
         self,
         create_task_action: CreateTaskAction,
         get_tasks_action: ListTasksAction,
-        get_task_id_action: GetTaskByIdUseCase(),
+        get_task_id_action: GetTaskAction,
+        update_task_action: UpdateTaskAction,
     ) -> None:
         self._create_task_action = create_task_action
         self._get_tasks_action = get_tasks_action
         self._get_task_id_action = get_task_id_action
+        self._update_task_action = update_task_action
 
     def run(self) -> None:
         running = True
@@ -46,7 +50,7 @@ class ConsoleMenu:
             case "3":
                 self._get_task_id_action.execute()
             case "4":
-                print("Actualizar tarea")
+                self._update_task_action.execute()
             case "5":
                 print("Eliminar tarea")
             case "6":
