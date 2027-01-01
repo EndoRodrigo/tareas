@@ -1,10 +1,12 @@
 import sqlite3
 
 from application.use_cases.create_task import CreateTaskUseCase
+from application.use_cases.get_task_by_id import GetTaskByIdUseCase
 from application.use_cases.list_tasks import ListTasksUseCase
 from infrastructure.repositories.in_memory_task_repository import InMemoryTaskRepository
 from infrastructure.repositories.sqlite_task_repository import SqliteTaskRepository
 from presentation.actions.create_task_action import CreateTaskAction
+from presentation.actions.get_task_action import GetTaskAction
 from presentation.actions.list_tasks_action import ListTasksAction
 from presentation.console_menu import ConsoleMenu
 
@@ -21,13 +23,15 @@ def main() -> None:
     # Creacion de las instancias del caso de uso
     create_task_use_case = CreateTaskUseCase(repository)
     list_tasks_use_case = ListTasksUseCase(repository)
+    get_task_use_case = GetTaskByIdUseCase(repository)
 
     # Creacion de las instancias del caso de uso
     create_task_action = CreateTaskAction(create_task_use_case)
     list_tasks_action = ListTasksAction(list_tasks_use_case)
+    get_task_action = GetTaskAction(get_task_use_case)
 
     # Ejecucion de la aplicacion
-    menu = ConsoleMenu(create_task_action,list_tasks_action)
+    menu = ConsoleMenu(create_task_action,list_tasks_action, get_task_action)
     menu.run()
 
 

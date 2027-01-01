@@ -11,7 +11,6 @@ class GetTaskAction:
         print("\n--- Consultar una tarea ---")
 
         try:
-
             id = int(input("Buscar tarea por id: ").strip())
             task = self._get_task.execute(task_id=id)
             print("\n¡Consulta exitosa!")
