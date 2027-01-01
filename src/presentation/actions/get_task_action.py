@@ -11,13 +11,16 @@ class GetTaskAction:
         print("\n--- Consultar una tarea ---")
 
         try:
-            id = int(input("Buscar tarea por id: ").strip())
-            task = self._get_task.execute(task_id=id)
-            print("\n¡Consulta exitosa!")
-            print(f"ID: {task.id}")
-            print(f"Título: {task.title}")
-            print(f"Descripción: {task.description}")
-            print()
+            task_id = int(input("Buscar tarea por ID: ").strip())
+            task = self._get_task.execute(task_id=task_id)
+            if task is not None:
+                print("\n¡Consulta exitosa!")
+                print(f"ID: {task.id}")
+                print(f"Título: {task.title}")
+                print(f"Descripción: {task.description}")
+                print()
+            else:
+                print(f"No se encontró ninguna tarea con el ID {task_id}.")
 
         except Exception as error:
             print(f"\nError al crear la tarea: {error}")
